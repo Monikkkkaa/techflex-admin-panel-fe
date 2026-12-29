@@ -138,12 +138,25 @@ export function StockBalance({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Consolidated stock levels calculated from raw material receipts,
-          factory production output, and dispatch shipments.
-        </p>
+      {/* Module Header */}
+      <div className="section-header">
+        <div>
+          <div className="section-title-wrap">
+            <span className="eyebrow">Real-Time Inventory</span>
+            <div
+              className="live-db-badge"
+              title="Realtime Supabase PostgreSQL Connection"
+            >
+              <span className="live-db-dot"></span>
+              {isRefreshing ? "Syncing..." : "Cloud DB Live"}
+            </div>
+          </div>
+          <h2>Ready Stock & Stock Balance</h2>
+          <p>
+            Consolidated stock levels calculated from raw material receipts,
+            factory production output, and dispatch shipments.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefresh && (

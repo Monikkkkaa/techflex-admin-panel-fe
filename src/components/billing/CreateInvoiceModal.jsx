@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { X, Check, Receipt, Percent } from "lucide-react";
 
+const DEFAULT_INVOICE_MATERIALS = [
+  { id: "inv-mat-1", name: "PP Raffia Granules" },
+  { id: "inv-mat-2", name: "HDPE Blow Granules" },
+  { id: "inv-mat-3", name: "LDPE Film Grade" },
+  { id: "inv-mat-4", name: "RP Granules" },
+  { id: "inv-mat-5", name: "PP Injection" },
+];
+
 export function CreateInvoiceModal({
   isOpen,
   onClose,
@@ -8,10 +16,13 @@ export function CreateInvoiceModal({
   parties = [],
   materials = [],
 }) {
+  const effectiveMaterials =
+    materials && materials.length > 0 ? materials : DEFAULT_INVOICE_MATERIALS;
+
   const [formData, setFormData] = useState({
     partyName: parties[0]?.name || "",
     invoiceDate: new Date().toISOString().slice(0, 10),
-    material: materials[0]?.name || "PP Raffia Granules",
+    material: effectiveMaterials[0]?.name || "PP Raffia Granules",
     quantityKg: "",
     ratePerKg: "",
     isInterstate: false,
@@ -136,6 +147,11 @@ export function CreateInvoiceModal({
                   </option>
                 ))}
               </select>
+              {parties.length === 0 && (
+                <span className="field-hint">
+                  No customers yet — add in Master Data
+                </span>
+              )}
               {errors.partyName && (
                 <span className="field-err">{errors.partyName}</span>
               )}
@@ -161,8 +177,10 @@ export function CreateInvoiceModal({
               onChange={(e) =>
                 setFormData({ ...formData, material: e.target.value })
               }
+              required
             >
-              {materials.map((m) => (
+              <option value="">Select Material</option>
+              {effectiveMaterials.map((m) => (
                 <option key={m.id} value={m.name}>
                   {m.name}
                 </option>

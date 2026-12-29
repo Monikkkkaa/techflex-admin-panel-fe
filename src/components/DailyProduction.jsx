@@ -233,11 +233,21 @@ export function DailyProduction({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Record factory output, configure bag counts &amp; weights with auto-calculation, and track screen lumps &amp; wastage.
-        </p>
+      {/* Module Header */}
+      <div className="section-header">
+        <div>
+          <div className="section-title-wrap">
+            <span className="eyebrow">Manufacturing Log</span>
+            <div className="live-db-badge" title="Realtime Supabase PostgreSQL Connection">
+              <span className="live-db-dot"></span>
+              {isRefreshing ? "Syncing..." : "Cloud DB Live"}
+            </div>
+          </div>
+          <h2>Daily Production Module</h2>
+          <p>
+            Record factory output, configure bag counts & weights with auto-calculation, and track screen lumps & wastage.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefreshProduction && (

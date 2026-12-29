@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { X, Check, Truck, ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { ColourAutocomplete } from "../common/ColourAutocomplete";
 
 export function MaterialInOutModal({
   isOpen,
@@ -211,18 +212,13 @@ export function MaterialInOutModal({
 
             <label>
               <span>Colour Shade *</span>
-              <select
+              <ColourAutocomplete
                 value={formData.colour}
-                onChange={(e) => handleChange("colour", e.target.value)}
+                onChange={(val) => handleChange("colour", val)}
+                colours={colours}
+                placeholder="Type or select colour..."
                 required
-              >
-                <option value="">Select Colour</option>
-                {colours.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              />
               {formErrors.colour && (
                 <span className="field-err">{formErrors.colour}</span>
               )}

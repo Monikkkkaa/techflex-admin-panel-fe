@@ -198,43 +198,20 @@ export function Sidebar({
           </button>
         </div>
 
-        {/* Active Role Switcher Card */}
+        {/* Active Role Badge Card (Admin Only) */}
         <div
           className="role-badge-card"
-          title={
-            isCollapsed
-              ? `${
-                  isAdmin ? "Admin (Full Control)" : "Standard User"
-                } — Click button to switch`
-              : undefined
-          }
+          title={isCollapsed ? "Admin (Full Control)" : undefined}
         >
-          <div className="role-info">
+          <div className="role-info" style={{ marginBottom: 0 }}>
             <div className="role-icon-wrap">
-              {isAdmin ? (
-                <ShieldCheck size={18} className="role-icon-admin" />
-              ) : (
-                <User size={18} className="role-icon-user" />
-              )}
+              <ShieldCheck size={18} className="role-icon-admin" />
             </div>
             <div className="role-text-col">
               <span className="role-label">Active Role</span>
-              <strong className="role-name">
-                {isAdmin ? "Admin (Full Control)" : "Standard User"}
-              </strong>
+              <strong className="role-name">Admin (Full Control)</strong>
             </div>
           </div>
-          <button
-            type="button"
-            className="switch-role-btn"
-            onClick={onSwitchRole}
-            title={`Switch to ${isAdmin ? "Standard User" : "Admin"}`}
-          >
-            <RefreshCw size={13} />
-            <span className="switch-role-label">
-              Switch to {isAdmin ? "Standard User" : "Admin"}
-            </span>
-          </button>
         </div>
 
         {/* Grouped Interactive Navigation */}

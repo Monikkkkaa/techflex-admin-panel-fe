@@ -8,6 +8,14 @@ import {
   Sparkles,
   Info,
 } from "lucide-react";
+import { ColourAutocomplete } from "../common/ColourAutocomplete";
+
+const DEFAULT_BAG_SIZES = [
+  { id: "default-25", name: "25 Kg Standard Bag", weight_kg: 25 },
+  { id: "default-30", name: "30 Kg Bag", weight_kg: 30 },
+  { id: "default-50", name: "50 Kg Jumbo Bag", weight_kg: 50 },
+  { id: "default-1000", name: "1000 Kg Bulk Bag", weight_kg: 1000 },
+];
 
 export function ProductionFormModal({
   isOpen,
@@ -19,6 +27,12 @@ export function ProductionFormModal({
   colours = [],
   bagSizes = [],
 }) {
+  // Always provide standard industry bag weights when DB bag_sizes is empty
+  const effectiveBagSizes = useMemo(
+    () => (bagSizes && bagSizes.length > 0 ? bagSizes : DEFAULT_BAG_SIZES),
+    [bagSizes]
+  );
+
   // Default values
   const defaultDate = new Date().toISOString().slice(0, 10);
   const defaultBatchNo = `BT-${new Date().getFullYear()}-${Math.floor(
@@ -26,6 +40,9 @@ export function ProductionFormModal({
   )}`;
 
   const [formData, setFormData] = useState(() => {
+    const initialBagWt =
+      effectiveBagSizes[0]?.weight_kg ?? effectiveBagSizes[0]?.weightKg ?? 25;
+
     if (initialData) {
       return {
         date: initialData.shift_date || initialData.date || defaultDate,
@@ -34,7 +51,7 @@ export function ProductionFormModal({
         material: initialData.material || materials[0]?.name || "",
         colour: initialData.colour || colours[0]?.name || "",
         bagCount: initialData.bag_count ?? initialData.bagCount ?? "",
-        kgPerBag: initialData.kg_per_bag ?? initialData.kgPerBag ?? 25,
+        kgPerBag: initialData.kg_per_bag ?? initialData.kgPerBag ?? initialBagWt,
         lumps: initialData.lumps ?? "",
         wastage: initialData.wastage ?? "",
         batchNo: initialData.batch_no || initialData.batchNo || defaultBatchNo,
@@ -50,7 +67,7 @@ export function ProductionFormModal({
       material: materials[0]?.name || "",
       colour: colours[0]?.name || "",
       bagCount: "",
-      kgPerBag: bagSizes[0]?.weight_kg ?? bagSizes[0]?.weightKg ?? 25,
+      kgPerBag: initialBagWt,
       lumps: "",
       wastage: "",
       batchNo: defaultBatchNo,
@@ -66,7 +83,7 @@ export function ProductionFormModal({
       initialData.kg_per_bag ?? initialData.kgPerBag
     );
     if (!currentWeight) return false;
-    return !bagSizes.some(
+    return !effectiveBagSizes.some(
       (b) => Number(b.weight_kg ?? b.weightKg) === currentWeight
     );
   });
@@ -259,6 +276,11 @@ export function ProductionFormModal({
                   </option>
                 ))}
               </select>
+              {parties.length === 0 && (
+                <span className="field-hint">
+                  No parties yet — add in Master Data
+                </span>
+              )}
               {formErrors.party && (
                 <span className="field-err">{formErrors.party}</span>
               )}
@@ -278,6 +300,11 @@ export function ProductionFormModal({
                   </option>
                 ))}
               </select>
+              {materials.length === 0 && (
+                <span className="field-hint">
+                  No materials yet — add in Master Data
+                </span>
+              )}
               {formErrors.material && (
                 <span className="field-err">{formErrors.material}</span>
               )}
@@ -285,18 +312,13 @@ export function ProductionFormModal({
 
             <label>
               <span>Colour Shade *</span>
-              <select
+              <ColourAutocomplete
                 value={formData.colour}
-                onChange={(e) => handleChange("colour", e.target.value)}
+                onChange={(val) => handleChange("colour", val)}
+                colours={colours}
+                placeholder="Type or select colour..."
                 required
-              >
-                <option value="">Select Colour</option>
-                {colours.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              />
               {formErrors.colour && (
                 <span className="field-err">{formErrors.colour}</span>
               )}
@@ -339,11 +361,16 @@ export function ProductionFormModal({
                       }
                     }}
                   >
-                    {bagSizes.map((b) => {
-                      const wt = b.weight_kg ?? b.weightKg ?? 25;
+                    {effectiveBagSizes.map((b) => {
+                      const wt = Number(b.weight_kg ?? b.weightKg ?? 25);
+                      const label = b.name
+                        ? b.name.includes(`${wt}`)
+                          ? b.name
+                          : `${b.name} (${wt} Kg)`
+                        : `${wt} Kg Bag`;
                       return (
                         <option key={b.id} value={wt}>
-                          {b.name || `${wt} Kg Bag`} ({wt} Kg)
+                          {label}
                         </option>
                       );
                     })}
@@ -463,8 +490,8 @@ export function ProductionFormModal({
                 value={formData.status}
                 onChange={(e) => handleChange("status", e.target.value)}
               >
-                <option value="APPROVED">Approved (Committed to Stock)</option>
-                <option value="SUBMITTED">Submitted (Pending Review)</option>
+                <option value="APPROVED">Approved (Add to Stock)</option>
+                <option value="SUBMITTED">Submitted (Pending)</option>
                 <option value="DRAFT">Draft</option>
               </select>
             </label>
@@ -473,7 +500,7 @@ export function ProductionFormModal({
               <span>Quality Remarks / Notes</span>
               <input
                 type="text"
-                placeholder="e.g. Gloss normal, zero contamination"
+                placeholder="e.g. Good gloss, zero lumps"
                 value={formData.remarks}
                 onChange={(e) => handleChange("remarks", e.target.value)}
               />

@@ -107,7 +107,13 @@ export function App() {
         return null;
       }
       const saved = localStorage.getItem("techflex_admin");
-      return saved ? JSON.parse(saved) : null;
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (parsed && parsed.role !== "admin") {
+        localStorage.removeItem("techflex_admin");
+        localStorage.removeItem("techflex_token");
+        return null;
+      }
+      return parsed;
     } catch (e) {
       return null;
     }

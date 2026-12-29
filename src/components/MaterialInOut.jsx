@@ -314,12 +314,25 @@ export function MaterialInOut({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Track raw material receipts, job-work incoming/outgoing, agreed 1%
-          process loss tolerance, and client dispatches.
-        </p>
+      {/* Module Header */}
+      <div className="section-header">
+        <div>
+          <div className="section-title-wrap">
+            <span className="eyebrow">Logistics & Supply Chain</span>
+            <div
+              className="live-db-badge"
+              title="Realtime Supabase PostgreSQL Connection"
+            >
+              <span className="live-db-dot"></span>
+              {isRefreshing ? "Syncing..." : "Cloud DB Live"}
+            </div>
+          </div>
+          <h2>Material IN / OUT & Job-Work Reconciliation</h2>
+          <p>
+            Track raw material receipts, job-work incoming/outgoing, agreed 1%
+            process loss tolerance, and client dispatches.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefreshMaterial && (

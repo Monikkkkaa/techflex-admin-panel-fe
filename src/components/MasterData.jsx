@@ -202,11 +202,33 @@ export function MasterData({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Configure clients, suppliers, materials, colours, bag sizes, factory shifts, and review live audit trail.
-        </p>
+      {/* Header */}
+      <div className="section-header">
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <span className="eyebrow">System Configuration</span>
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                background: "#f0fdf4",
+                color: "#16a34a",
+                border: "1px solid #bbf7d0",
+                fontSize: 11,
+                fontWeight: 700,
+                padding: "2px 8px",
+                borderRadius: 999,
+              }}
+            >
+              <Database size={12} /> Supabase PostgreSQL Connected
+            </span>
+          </div>
+          <h2>Master Data Management</h2>
+          <p>
+            Configure clients, suppliers, materials, colours, bag sizes, factory shifts, and review live audit trail.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefreshMasterData && (

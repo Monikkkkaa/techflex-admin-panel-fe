@@ -179,12 +179,21 @@ export function AuditTrail({
 
   return (
     <div className="audit-trail-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Cryptographic immutable log of all operational mutations, admin approvals,
-          and JSONB state diffs.
-        </p>
+      {/* Module Top Header */}
+      <div className="module-header">
+        <div>
+          <div className="title-row">
+            <h2>Security & Audit Trail</h2>
+            <span className="live-db-pill">
+              <Cloud size={13} />
+              <span>Supabase audit_logs Live</span>
+            </span>
+          </div>
+          <p className="module-subtitle">
+            Cryptographic immutable log of all operational mutations, admin approvals,
+            and JSONB state diffs.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefresh && (

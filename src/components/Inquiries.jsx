@@ -109,12 +109,25 @@ export function Inquiries({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Review customer inquiries, telephone leads, sample requests, and
-          track lead conversion to closure.
-        </p>
+      {/* Module Header */}
+      <div className="section-header">
+        <div>
+          <div className="section-title-wrap">
+            <span className="eyebrow">Customer Relations & Leads</span>
+            <div
+              className="live-db-badge"
+              title="Realtime Supabase PostgreSQL Connection"
+            >
+              <span className="live-db-dot"></span>
+              {loading ? "Syncing..." : "Cloud DB Live"}
+            </div>
+          </div>
+          <h2>Website Contact Inquiries & Direct Leads</h2>
+          <p>
+            Review customer inquiries, telephone leads, sample requests, and
+            track lead conversion to closure.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefresh && (

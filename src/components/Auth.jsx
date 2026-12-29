@@ -1,24 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 import { AuthHeader } from "./auth/AuthHeader";
-import { LoginForm, STATIC_CREDENTIALS } from "./auth/LoginForm";
-import { ForgotPasswordFlow } from "./auth/ForgotPasswordFlow";
+import { LoginForm } from "./auth/LoginForm";
 import { SecurityBadgeCard } from "./auth/SecurityBadgeCard";
 
-export { STATIC_CREDENTIALS };
-
-export function Auth({ onLogin, apiBaseUrl }) {
-  const [authView, setAuthView] = useState("login"); // 'login' | 'forgot'
-
+export function Auth({ onLogin }) {
   return (
     <div className="auth-page">
       <div className="auth-shell-wrapper">
-        {/* Left Column / Brand & Security Info (on md/lg screens) */}
+        {/* Left Column / Brand & Animated Industrial Showcase (on lg screens) */}
         <div className="auth-brand-showcase">
           <AuthHeader />
           <SecurityBadgeCard />
         </div>
 
-        {/* Right Column / Interactive Auth Form Card */}
+        {/* Right Column / Clean Admin Sign-In Card */}
         <div className="auth-card-container">
           {/* Mobile-only brand banner */}
           <div className="auth-mobile-header">
@@ -30,27 +25,14 @@ export function Auth({ onLogin, apiBaseUrl }) {
           </div>
 
           <div className="auth-card">
-            {authView === "login" && (
-              <LoginForm
-                onLogin={onLogin}
-                onForgot={() => setAuthView("forgot")}
-                apiBaseUrl={apiBaseUrl}
-              />
-            )}
-
-            {authView === "forgot" && (
-              <ForgotPasswordFlow
-                onBack={() => setAuthView("login")}
-                apiBaseUrl={apiBaseUrl}
-              />
-            )}
+            <LoginForm onLogin={onLogin} />
           </div>
 
           {/* Plant Floor Terminal Status Info */}
           <div className="auth-terminal-meta">
-            <span>Techflex ERP v2.6.0 • Production Build</span>
+            <span>Techflex ERP • Operations Portal</span>
             <span>•</span>
-            <span>Supabase Cloud Sync Active</span>
+            <span>Kalol GIDC Facility</span>
           </div>
         </div>
       </div>

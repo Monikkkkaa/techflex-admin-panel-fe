@@ -75,21 +75,11 @@ export function Navbar({
       </div>
 
       <div className="topbar-right">
-        {/* Role Toggle Pill */}
-        <button
-          type="button"
-          className="role-switch-pill"
-          onClick={onSwitchRole}
-          title="Click to toggle between Admin and Standard User permissions"
-        >
-          <div className={`role-dot ${isAdmin ? "admin" : "standard"}`} />
-          <span className="role-text-badge">
-            {isAdmin ? "Admin Role" : "Floor Operator"}
-          </span>
-          <span className="role-action-hint">
-            (Switch to {isAdmin ? "Operator" : "Admin"})
-          </span>
-        </button>
+        {/* Active Admin Role Badge */}
+        <div className="role-switch-pill" style={{ cursor: "default" }} title="Admin Full Control Session">
+          <div className="role-dot admin" />
+          <span className="role-text-badge">Admin Role</span>
+        </div>
 
         {/* User Avatar & Logout */}
         <div className="topbar-user-cell">

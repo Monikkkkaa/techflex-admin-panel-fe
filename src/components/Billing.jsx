@@ -151,12 +151,25 @@ export function Billing({
 
   return (
     <div className="module-container">
-      {/* Module Action Bar */}
-      <div className="module-action-bar">
-        <p className="module-bar-desc">
-          Generate GST-compliant tax invoices, track payment collections, and
-          monitor outstanding client receivables.
-        </p>
+      {/* Module Header */}
+      <div className="section-header">
+        <div>
+          <div className="section-title-wrap">
+            <span className="eyebrow">Finance &amp; Compliance</span>
+            <div
+              className="live-db-badge"
+              title="Realtime Supabase PostgreSQL Connection"
+            >
+              <span className="live-db-dot"></span>
+              {isRefreshing ? "Syncing..." : "Cloud DB Live"}
+            </div>
+          </div>
+          <h2>Invoicing &amp; GST 18% Billing</h2>
+          <p>
+            Generate GST-compliant tax invoices, track payment collections, and
+            monitor outstanding client receivables.
+          </p>
+        </div>
 
         <div className="header-actions">
           {onRefresh && (

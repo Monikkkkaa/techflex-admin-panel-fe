@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { X, Check, Layers, AlertCircle } from "lucide-react";
+import { ColourAutocomplete } from "../common/ColourAutocomplete";
 
 export function CreateJobWorkModal({
   isOpen,
@@ -137,20 +138,15 @@ export function CreateJobWorkModal({
 
             <label>
               <span>Colour Shade *</span>
-              <select
+              <ColourAutocomplete
                 value={formData.colour}
-                onChange={(e) =>
-                  setFormData({ ...formData, colour: e.target.value })
+                onChange={(val) =>
+                  setFormData({ ...formData, colour: val })
                 }
+                colours={colours}
+                placeholder="Type or select colour..."
                 required
-              >
-                <option value="">Select Colour</option>
-                {colours.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              />
             </label>
           </div>
 
